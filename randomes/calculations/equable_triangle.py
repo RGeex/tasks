@@ -14,6 +14,15 @@ def equable_triangle(a: int, b: int, c: int) -> bool:
     return (a + b + c) * 16 == (a + b - c) * (b + c - a) * (c + a - b)
 
 
+def equable_triangle_2(a: int, b: int, c: int) -> bool:
+    """
+    Проверяет, является литреугольник равноугловым.
+    """
+    p = a + b + c
+    ph = p / 2
+    return p * p == ph * (ph - a) * (ph - b) * (ph - c)
+
+
 def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
     """Тестирование работы алгоритмов с помощью unittest."""
 
@@ -29,6 +38,23 @@ def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
 
 if __name__ == '__main__':
     test(equable_triangle, (
+        ((5, 12, 13), True),
+        ((2, 3, 4), False),
+        ((6, 8, 10), True),
+        ((7, 15, 20), True),
+        ((17, 17, 30), False),
+        ((7, 10, 12), False),
+        ((6, 11, 12), False),
+        ((25, 25, 45), False),
+        ((13, 37, 30), False),
+        ((6, 25, 29), True),
+        ((10, 11, 18), False),
+        ((73, 9, 80), False),
+        ((12, 35, 37), False),
+        ((120, 109, 13), False),
+        ((9, 10, 17), True),
+    ))
+    test(equable_triangle_2, (
         ((5, 12, 13), True),
         ((2, 3, 4), False),
         ((6, 8, 10), True),
