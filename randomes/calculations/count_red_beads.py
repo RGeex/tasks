@@ -19,6 +19,13 @@ def count_red_beads(n: int) -> int:
     return max(0, 2 * (n - 1))
 
 
+def count_red_beads_2(n: int) -> int:
+    """
+    Определяет кол-во красных бусин.
+    """
+    return (n - 1) * 2 if n >= 2 else 0
+
+
 def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
     """Тестирование работы алгоритмов с помощью unittest."""
 
@@ -34,6 +41,11 @@ def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
 
 if __name__ == '__main__':
     test(count_red_beads, (
+        (1, 0),
+        (3, 4),
+        (5, 8),
+    ))
+    test(count_red_beads_2, (
         (1, 0),
         (3, 4),
         (5, 8),
