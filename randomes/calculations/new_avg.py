@@ -38,6 +38,17 @@ def new_avg(arr: List[int], newavg: int) -> int:
     return required
 
 
+def new_avg_2(arr: List[int], newavg: int) -> int:
+    """
+    Возвращает ожидаемую сумму пожертвования.
+    """
+    result =  ceil(newavg*(len(arr)+1)-sum(arr))    
+    if result <= 0:
+        raise ValueError('error')
+    else:
+        return result
+
+
 def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
     """Тестирование работы алгоритмов с помощью unittest."""
 
@@ -53,6 +64,10 @@ def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
 
 if __name__ == '__main__':
     test(new_avg, (
+        (([14, 30, 5, 7, 9, 11, 16], 90), 628),
+        (([14, 30, 5, 7, 9, 11, 15], 92), 645),
+    ))
+    test(new_avg_2, (
         (([14, 30, 5, 7, 9, 11, 16], 90), 628),
         (([14, 30, 5, 7, 9, 11, 15], 92), 645),
     ))
