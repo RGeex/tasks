@@ -1,0 +1,51 @@
+"""
+Рассмотрим последовательность целых чисел xsи целевое целое число n. Ваша задача — написать функцию,
+которая подсчитывает, сколько комбинаций индексов xsудовлетворяют двум правилам:
+
+Размер комбинации должен быть на 1 меньше размераxs
+Сумма элементов, соответствующих индексам, должна равнятьсяn
+Например:
+
+xs = [5, 0, 0, 2], n = 7
+
+All combinations of indexes (of size 3)
+{0, 1, 2} -> 5 + 0 + 0 = 5
+{0, 1, 3} -> 5 + 0 + 2 = 7
+{0, 2, 3} -> 5 + 0 + 2 = 7
+{1, 2, 3} -> 0 + 0 + 2 = 2
+
+Only 2 combinations match the target -> Answer = 2
+"""
+import unittest
+from typing import Any, Callable, List, Tuple
+from itertools import combinations
+
+
+def num_combo(xs: List, n: int) -> int:
+    """
+    Определяет кол-во комбинаций удовлетворяющих условиям.
+    """
+    return sum(sum(x) == n for x in combinations(xs, len(xs) - 1))
+
+
+def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
+    """Тестирование работы алгоритмов с помощью unittest."""
+
+    def test_func(func: Callable[[Any], Any], key: Any, val: Any) -> Callable[[Any], Any]:
+        """Создает кейсы для тестирования."""
+        return lambda self: self.assertEqual(func(*key), val)
+
+    funcs = {f'test_{i}': test_func(func, key, val) for i, (key, val) in enumerate(data, 1)}
+    suite = unittest.TestLoader().loadTestsFromTestCase(type('Tests', (unittest.TestCase,), funcs))
+
+    unittest.TextTestRunner().run(suite)
+
+
+if __name__ == '__main__':
+    test(num_combo, (
+        (([2, 0, 0, 0, 1], 1), 1),
+        (([2, 0, 0, 0, 1], 3), 3),
+        (([0, 0, 0, 0, 0], 0), 5),
+        (([0, 0, 0, 0, 1], 1), 4),
+        (([0, 0, 0, 0, 1], 2), 0),
+    ))
