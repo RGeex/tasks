@@ -35,6 +35,23 @@ def num_combo_2(xs: List, n: int) -> int:
     return xs.count(sum(xs)-n)
 
 
+def num_combo_3(xs: List, n: int) -> int:
+    """
+    Определяет кол-во комбинаций удовлетворяющих условиям.
+    """
+    count = 0
+    total_sum_xs = sum(xs)
+
+    for i in range(len(xs)):
+
+        current_combination_sum = total_sum_xs - xs[i]
+
+        if current_combination_sum == n:
+            count += 1
+
+    return count
+
+
 def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
     """Тестирование работы алгоритмов с помощью unittest."""
 
@@ -57,6 +74,13 @@ if __name__ == '__main__':
         (([0, 0, 0, 0, 1], 2), 0),
     ))
     test(num_combo_2, (
+        (([2, 0, 0, 0, 1], 1), 1),
+        (([2, 0, 0, 0, 1], 3), 3),
+        (([0, 0, 0, 0, 0], 0), 5),
+        (([0, 0, 0, 0, 1], 1), 4),
+        (([0, 0, 0, 0, 1], 2), 0),
+    ))
+    test(num_combo_3, (
         (([2, 0, 0, 0, 1], 1), 1),
         (([2, 0, 0, 0, 1], 3), 3),
         (([0, 0, 0, 0, 0], 0), 5),
