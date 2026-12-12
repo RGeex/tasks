@@ -38,6 +38,7 @@ Encode("masterpiece",1939);  ==>  [ 14, 10, 22, 29, 6, 27, 19, 18, 6, 12, 8]
 """
 import unittest
 from typing import Any, Callable, List, Tuple
+from itertools import cycle
 
 
 def encode(message: str, key: int) -> List[int]:
@@ -46,6 +47,13 @@ def encode(message: str, key: int) -> List[int]:
     """
     keys = list(map(int, str(key)))
     return [ord(x) - 96 + keys[i % len(keys)] for i, x in enumerate(message)]
+
+
+def encode_2(message: str, key: int) -> List[int]:
+    """
+    Зашифровывает сообщение.
+    """
+    return [ord(a) - 96 + int(b) for a,b in zip(message,cycle(str(key)))]
 
 
 def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
@@ -63,6 +71,10 @@ def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
 
 if __name__ == '__main__':
     test(encode, (
+        (("scout", 1939), [20, 12, 18, 30, 21]),
+        (("masterpiece", 1939), [14, 10, 22, 29, 6, 27, 19, 18, 6, 12, 8]),
+    ))
+    test(encode_2, (
         (("scout", 1939), [20, 12, 18, 30, 21]),
         (("masterpiece", 1939), [14, 10, 22, 29, 6, 27, 19, 18, 6, 12, 8]),
     ))
