@@ -56,6 +56,13 @@ def encode_2(message: str, key: int) -> List[int]:
     return [ord(a) - 96 + int(b) for a,b in zip(message,cycle(str(key)))]
 
 
+def encode_3(message: str, key: int) -> List[int]:
+    """
+    Зашифровывает сообщение.
+    """
+    return [ ord(char) - 96 + int(str(key)[i % len(str(key))]) for i, char in enumerate(message) ]
+
+
 def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
     """Тестирование работы алгоритмов с помощью unittest."""
 
@@ -75,6 +82,10 @@ if __name__ == '__main__':
         (("masterpiece", 1939), [14, 10, 22, 29, 6, 27, 19, 18, 6, 12, 8]),
     ))
     test(encode_2, (
+        (("scout", 1939), [20, 12, 18, 30, 21]),
+        (("masterpiece", 1939), [14, 10, 22, 29, 6, 27, 19, 18, 6, 12, 8]),
+    ))
+    test(encode_3, (
         (("scout", 1939), [20, 12, 18, 30, 21]),
         (("masterpiece", 1939), [14, 10, 22, 29, 6, 27, 19, 18, 6, 12, 8]),
     ))
