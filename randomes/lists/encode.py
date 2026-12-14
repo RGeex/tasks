@@ -39,6 +39,7 @@ Encode("masterpiece",1939);  ==>  [ 14, 10, 22, 29, 6, 27, 19, 18, 6, 12, 8]
 import unittest
 from typing import Any, Callable, List, Tuple
 from itertools import cycle
+from string import ascii_lowercase as abc
 
 
 def encode(message: str, key: int) -> List[int]:
@@ -61,6 +62,13 @@ def encode_3(message: str, key: int) -> List[int]:
     Зашифровывает сообщение.
     """
     return [ ord(char) - 96 + int(str(key)[i % len(str(key))]) for i, char in enumerate(message) ]
+
+
+def encode_4(message: str, key: int) -> List[int]:
+    """
+    Зашифровывает сообщение.
+    """
+    return [("_" + abc).index(a) + int(b) for a, b in zip(message, cycle(str(key)))]
 
 
 def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
@@ -86,6 +94,10 @@ if __name__ == '__main__':
         (("masterpiece", 1939), [14, 10, 22, 29, 6, 27, 19, 18, 6, 12, 8]),
     ))
     test(encode_3, (
+        (("scout", 1939), [20, 12, 18, 30, 21]),
+        (("masterpiece", 1939), [14, 10, 22, 29, 6, 27, 19, 18, 6, 12, 8]),
+    ))
+    test(encode_4, (
         (("scout", 1939), [20, 12, 18, 30, 21]),
         (("masterpiece", 1939), [14, 10, 22, 29, 6, 27, 19, 18, 6, 12, 8]),
     ))
