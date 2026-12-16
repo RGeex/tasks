@@ -25,6 +25,15 @@ def chars_remover(st: str, k: int) -> str:
     return st
 
 
+def chars_remover_2(st: str, k: int) -> str:
+    """
+    Удаляет символы из строки по заданным правилам.
+    """
+    for l in sorted(st)[:k]:
+        st = st.replace(l, '', 1)
+    return st
+
+
 def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
     """Тестирование работы алгоритмов с помощью unittest."""
 
@@ -40,6 +49,18 @@ def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
 
 if __name__ == '__main__':
     test(chars_remover, (
+        (('abracadabra', 1), 'bracadabra'),
+        (('abracadabra', 2), 'brcadabra'),
+        (('abracadabra', 6), 'rcdbr'),
+        (('abracadabra', 8), 'rdr'),
+        (('abracadabra', 50), ''),
+        (('hxehmvkybeklnj', 5), 'xmvkyklnj'),
+        (('cccaabababaccbc', 3), 'cccbbabaccbc'),
+        (('cccaabababaccbc', 9), 'cccccc'),
+        (('u', 1), ''),
+        (('back', 3), 'k'),
+    ))
+    test(chars_remover_2, (
         (('abracadabra', 1), 'bracadabra'),
         (('abracadabra', 2), 'brcadabra'),
         (('abracadabra', 6), 'rcdbr'),
