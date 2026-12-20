@@ -34,6 +34,13 @@ def house_numbers_sum(inp: List[int]) -> int:
     return res
 
 
+def house_numbers_sum_2(inp: List[int]) -> int:
+    """
+    Подсчет номеров домов до первого 0-го.
+    """
+    return sum(inp[:inp.index(0)])
+
+
 def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
     """Тестирование работы алгоритмов с помощью unittest."""
 
@@ -49,6 +56,12 @@ def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
 
 if __name__ == '__main__':
     test(house_numbers_sum, (
+        ([5, 1, 2, 3, 0, 1, 5, 0, 2], 11),
+        ([4, 2, 1, 6, 0], 13),
+        ([4, 1, 2, 3, 0, 10, 2], 10),
+        ([0, 1, 2, 3, 4, 5], 0),
+    ))
+    test(house_numbers_sum_2, (
         ([5, 1, 2, 3, 0, 1, 5, 0, 2], 11),
         ([4, 2, 1, 6, 0], 13),
         ([4, 1, 2, 3, 0, 10, 2], 10),
