@@ -20,6 +20,7 @@
 """
 import unittest
 from typing import Any, Callable, List, Tuple
+from itertools import takewhile
 
 
 def house_numbers_sum(inp: List[int]) -> int:
@@ -39,6 +40,13 @@ def house_numbers_sum_2(inp: List[int]) -> int:
     Подсчет номеров домов до первого 0-го.
     """
     return sum(inp[:inp.index(0)])
+
+
+def house_numbers_sum_3(inp: List[int]) -> int:
+    """
+    Подсчет номеров домов до первого 0-го.
+    """
+    return sum(takewhile(bool, inp))
 
 
 def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
@@ -62,6 +70,12 @@ if __name__ == '__main__':
         ([0, 1, 2, 3, 4, 5], 0),
     ))
     test(house_numbers_sum_2, (
+        ([5, 1, 2, 3, 0, 1, 5, 0, 2], 11),
+        ([4, 2, 1, 6, 0], 13),
+        ([4, 1, 2, 3, 0, 10, 2], 10),
+        ([0, 1, 2, 3, 4, 5], 0),
+    ))
+    test(house_numbers_sum_3, (
         ([5, 1, 2, 3, 0, 1, 5, 0, 2], 11),
         ([4, 2, 1, 6, 0], 13),
         ([4, 1, 2, 3, 0, 10, 2], 10),
