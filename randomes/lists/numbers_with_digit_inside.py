@@ -22,6 +22,7 @@ import unittest
 from typing import Any, Callable, List, Tuple
 from functools import reduce
 from operator import mul
+from math import prod
 
 
 def numbers_with_digit_inside(x: int, d: int) -> List[int]:
@@ -30,6 +31,14 @@ def numbers_with_digit_inside(x: int, d: int) -> List[int]:
     """
     arr = [n for n in range(1, x + 1) if str(d) in str(n)]
     return [len(arr), sum(arr), reduce(mul, arr or [0])]
+
+
+def numbers_with_digit_inside_2(x: int, d: int) -> List[int]:
+    """
+    Поиск заданных чисел и подсчет статистических данных.
+    """
+    arr = [n for n in range(1, x + 1) if str(d) in str(n)]
+    return [len(arr), sum(arr), prod(arr or [0])]
 
 
 def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
@@ -47,6 +56,14 @@ def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
 
 if __name__ == '__main__':
     test(numbers_with_digit_inside, (
+        ((5, 6), [0, 0, 0]),
+        ((1, 0), [0, 0, 0]),
+        ((7, 6), [1, 6, 6]),
+        ((11, 1), [3, 22, 110]),
+        ((20, 0), [2, 30, 200]),
+        ((44, 4), [9, 286, 5955146588160]),
+    ))
+    test(numbers_with_digit_inside_2, (
         ((5, 6), [0, 0, 0]),
         ((1, 0), [0, 0, 0]),
         ((7, 6), [1, 6, 6]),
