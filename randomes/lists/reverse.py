@@ -23,6 +23,14 @@ def reverse(a: List[str]) -> List[str]:
     return result
 
 
+def reverse_2(a: List[str]) -> List[str]:
+    """
+    Переворачивает список с элементами сохраняя идентичность.
+    """
+    tmp = reversed("".join(a))
+    return ["".join(next(tmp) for _ in x) for x in a]
+
+
 def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
     """Тестирование работы алгоритмов с помощью unittest."""
 
@@ -38,6 +46,16 @@ def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
 
 if __name__ == '__main__':
     test(reverse, (
+        (
+            ["I", "like", "big", "butts", "and", "I", "cannot", "lie!"],
+            ["!", "eilt", "onn", "acIdn", "ast", "t", "ubgibe", "kilI"],
+        ),
+        (
+            ["?kn", "ipnr", "utotst", "ra", "tsn", "iksr", "uo", "yer", "ofebta", "eote", "vahu", "oyodpm", "ir", "hsyn", "amwoH"],
+            ["How", "many", "shrimp", "do", "you", "have", "to", "eat", "before", "your", "skin", "starts", "to", "turn", "pink?"],
+        )
+    ))
+    test(reverse_2, (
         (
             ["I", "like", "big", "butts", "and", "I", "cannot", "lie!"],
             ["!", "eilt", "onn", "acIdn", "ast", "t", "ubgibe", "kilI"],
