@@ -39,6 +39,13 @@ def magical_well(a: int, b: int, n: int) -> int:
     return sum((a + i) * (b + i) for i in range(n))
 
 
+def magical_well_2(a: int, b: int, n: int) -> int:
+    """
+    Определяет кол-во денег, которые можно заработать.
+    """
+    return (3 * a * (2 * b + n - 1) + (n - 1) * (3 * b + 2 * n - 1)) * n // 6
+
+
 def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
     """Тестирование работы алгоритмов с помощью unittest."""
 
@@ -54,6 +61,11 @@ def test(func: Callable[[Any], Any], data: Tuple[Tuple[Any, Any], ...]) -> None:
 
 if __name__ == '__main__':
     test(magical_well, (
+        ((1, 2, 2), 8),
+        ((1, 1, 1), 1),
+        ((6, 5, 3), 128),
+    ))
+    test(magical_well_2, (
         ((1, 2, 2), 8),
         ((1, 1, 1), 1),
         ((6, 5, 3), 128),
